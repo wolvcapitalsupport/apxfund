@@ -21,6 +21,11 @@ export const metadata: Metadata = {
 }
 
 const whatsappChatEnabled = process.env.NEXT_PUBLIC_WHATSAPP_CHAT_ENABLED === 'true'
+  && Boolean(
+    process.env.WHATSAPP_ACCESS_TOKEN
+    && process.env.WHATSAPP_PHONE_NUMBER_ID
+    && process.env.ADMIN_WHATSAPP_NUMBER
+  )
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
