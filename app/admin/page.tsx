@@ -15,6 +15,7 @@ import {
 import toast from 'react-hot-toast'
 import AdminApxWithdrawals from '@/components/AdminApxWithdrawals'
 import AdminAuditLog from '@/components/AdminAuditLog'
+import { APX_TOKEN_TEMPLATES } from '@/lib/apxEmailTemplates'
 type Tab = 'overview' | 'deposits' | 'withdrawals' | 'kyc' | 'users' | 'roi' | 'wallets' | 'email' | 'investments' | 'apx' | 'apxWithdrawals' | 'audit'
 
 // ─────────────────────────────────────────────────────────────────────
@@ -1734,7 +1735,7 @@ function EmailTab() {
           {/* Templates sidebar */}
           <div className="space-y-3">
             <div className="text-xs font-semibold uppercase tracking-widest text-gray-500">Quick Templates</div>
-            {EMAIL_TEMPLATES.map(tpl => (
+            {[...EMAIL_TEMPLATES, ...APX_TOKEN_TEMPLATES].map(tpl => (
               <button key={tpl.name} onClick={() => loadTemplate(tpl)}
                 className="w-full text-left card-dark p-4 hover:border-[#c9a84c]/40 transition-all">
                 <div className="text-sm font-semibold mb-1">{tpl.name}</div>
