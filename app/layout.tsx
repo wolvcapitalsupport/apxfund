@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   },
 }
 
+const whatsappChatEnabled = process.env.NEXT_PUBLIC_WHATSAPP_CHAT_ENABLED === 'true'
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           
           {/* This renders your custom component with the correct initialization key */}
       <TawkChat />
-          <WhatsAppChatWidget />
+          {whatsappChatEnabled && <WhatsAppChatWidget />}
           <Toaster
             position="top-right"
             toastOptions={{
