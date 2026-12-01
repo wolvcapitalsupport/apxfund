@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { AppKitAccountButton, AppKitConnectButton } from '@reown/appkit/react'
 import {
@@ -120,14 +120,6 @@ function ApxWalletPageContent() {
   // Format balance for display
   const formattedBalance = apxBalance !== '0' ? formatApx(parseFloat(apxBalance)) : '0'
 
-  if (wallet.isConnecting) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-10 h-10 rounded-full border-2 border-[#EAB308] border-t-transparent animate-spin" />
-      </div>
-    )
-  }
-
   return (
     <div className="min-h-screen bg-[#0a0a14]">
       <div className="px-6 py-8">
@@ -143,7 +135,15 @@ function ApxWalletPageContent() {
           <div className="premium-surface rounded-2xl px-6 py-4 mb-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                {wallet.isConnected ? (
+                {wallet.isConnecting ? (
+                  <>
+                    <Wallet size={20} className="text-[#EAB308]" />
+                    <div>
+                      <p className="text-white font-medium">Wallet connection in progress</p>
+                      <p className="text-xs text-gray-400">You can use this page while your wallet reconnects.</p>
+                    </div>
+                  </>
+                ) : wallet.isConnected ? (
                   <>
                     <Wallet size={20} className="text-[#34d399]" />
                     <div>
@@ -180,12 +180,12 @@ function ApxWalletPageContent() {
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">APX in connected wallet</p>
                 <p className="text-2xl font-black text-[#EAB308]">
-                  {formattedBalance} APX
+                  {wallet.isConnecting ? '—' : formattedBalance} APX
                 </p>
                 <p className="text-xs text-gray-400 mt-2">
-                  ≈ ${
+                  ≈ {wallet.isConnecting ? '—' : `$${
                     (parseFloat(formattedBalance) * APX_REDEMPTION_RATE).toFixed(2)
-                  } estimated value
+                  }`} estimated value
                 </p>
               </div>
 
